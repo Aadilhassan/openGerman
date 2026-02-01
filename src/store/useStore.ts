@@ -86,7 +86,7 @@ export const useStore = create<AppState>()(
       },
 
       lessonProgress: {
-        'berlin-1': { status: 'unlocked', bestScore: 0 },
+        'a1-greetings': { status: 'unlocked', bestScore: 0 },
       },
 
       settings: {
@@ -166,6 +166,10 @@ export const useStore = create<AppState>()(
         }),
 
       getLessonStatus: (lessonId) => {
+        // First lesson is always unlocked
+        if (lessonId === 'a1-greetings') {
+          return get().lessonProgress[lessonId]?.status || 'unlocked';
+        }
         const progress = get().lessonProgress[lessonId];
         return progress?.status || 'locked';
       },

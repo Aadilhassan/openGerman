@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useStore } from '../store/useStore';
 import { Volume2, Lightbulb, Moon, Info, Trash2, ChevronRight } from 'lucide-react';
+import { Logo } from '../components/ui/Logo';
 
 export function SettingsPage() {
   const settings = useStore((state) => state.settings);
@@ -99,9 +100,7 @@ export function SettingsPage() {
                   <p className="font-semibold text-slate-900 dark:text-white">OpenGerman</p>
                   <p className="text-sm text-slate-500 dark:text-slate-400">Version 1.0.0</p>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">OG</span>
-                </div>
+                <Logo size={44} />
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                 A local-first German language learning app with contextual learning,

@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useStore } from '../../store/useStore';
 import { Map, Backpack, Settings, FlameIcon, StarIcon } from '../icons/AnimatedIcons';
+import { Logo } from '../ui/Logo';
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -25,9 +26,7 @@ export function AppLayout({ children }: AppLayoutProps) {
         <div className="flex flex-col flex-1 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">
           {/* Logo */}
           <div className="flex items-center gap-3 px-6 py-6 border-b border-slate-200 dark:border-slate-800">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center">
-              <span className="text-white font-bold text-lg">OG</span>
-            </div>
+            <Logo size={44} />
             <div>
               <h1 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                 OpenGerman
@@ -72,9 +71,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       <header className="lg:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-slate-200/50 dark:border-slate-800/50">
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center">
-              <span className="text-white font-bold text-sm">OG</span>
-            </div>
+            <Logo size={32} />
             <h1 className="text-lg font-bold text-slate-900 dark:text-white">OpenGerman</h1>
           </div>
           <div className="flex items-center gap-4 text-sm">

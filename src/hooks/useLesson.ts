@@ -100,7 +100,11 @@ export function useLesson(lessonId: string | null) {
     score,
     hearts: session.hearts,
     correctAnswers: session.correctAnswers,
-    lessonStatus: lessonId ? lessonProgress[lessonId]?.status || 'locked' : 'locked',
+    lessonStatus: lessonId
+      ? (lessonId === 'a1-greetings'
+          ? lessonProgress[lessonId]?.status || 'unlocked'
+          : lessonProgress[lessonId]?.status || 'locked')
+      : 'locked',
     handleAnswer,
     handleNext,
     handleComplete,

@@ -37,6 +37,10 @@ export function PathMap() {
   const lessonProgress = useStore((state) => state.lessonProgress);
 
   const getLessonStatus = (lessonId: string): LessonStatus => {
+    // First lesson is always unlocked
+    if (lessonId === 'a1-greetings') {
+      return lessonProgress[lessonId]?.status || 'unlocked';
+    }
     return lessonProgress[lessonId]?.status || 'locked';
   };
 
