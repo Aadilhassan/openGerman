@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(timeout 10s npm run dev:*)",
+      "Bash(timeout 8s npm run dev:*)"
+    ]
+  }
+}
